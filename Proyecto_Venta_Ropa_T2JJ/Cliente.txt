@@ -1,0 +1,3 @@
+1000;Laura Cecilia;Sánchez Romero;963258741;87456213;laura@gmail.com;Jr. Los Pinos 45-80
+1001;Jhon Kane;Bautista Fernandez;900632581;85274163;jhon@gmail.com;Mz. 3 Clle Lagos 20
+1002;Miguel Diego;Tantas Quispe;987654222;74851165;mdtq@gmail.com;Jr. Los sauces 4591

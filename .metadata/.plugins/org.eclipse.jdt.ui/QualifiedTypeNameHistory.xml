@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+<fullyQualifiedTypeName name="gui_mantenimiento.GUI_Mantenimiento_Vendedores"/>
+<fullyQualifiedTypeName name="gui_mantenimiento.GUI_Mantenimiento_Clientes"/>
+<fullyQualifiedTypeName name="gui_mantenimiento.GUI_Mantenimiento_Productos"/>
+<fullyQualifiedTypeName name="gui.GUI_Ventas"/>
+<fullyQualifiedTypeName name="gui.ReporteGeneralProductos2"/>
+<fullyQualifiedTypeName name="gui.ReporteGeneralVendedor2"/>
+<fullyQualifiedTypeName name="gui_login.GUI_Register"/>
+<fullyQualifiedTypeName name="gui.ReporteVendedor2"/>
+<fullyQualifiedTypeName name="gui.ReporteProducto2"/>
+<fullyQualifiedTypeName name="gui.ReportePrecios2"/>
+<fullyQualifiedTypeName name="gui.GUI_Reportes"/>
+<fullyQualifiedTypeName name="javax.swing.plaf.metal.MetalPopupMenuSeparatorUI"/>
+<fullyQualifiedTypeName name="java.lang.Integer"/>
+<fullyQualifiedTypeName name="entidad.ClaseFactura"/>
+</qualifiedTypeNameHistroy>

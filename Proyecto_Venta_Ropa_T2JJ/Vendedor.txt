@@ -1,0 +1,5 @@
+2000;2;Juan Manuel;Quispe Rojas;987789654;87654321
+2001;5;Miguel Jose;Gutierrez Saenz;999888777;87654321
+2002;4;Gerard Jose;Gonzales Rojas;987654632;98794654
+2003;8;Laura Angie;Sanchez Diaz;985264777;84020222
+2004;5;Larissa;El Perro;666666666;87878787

@@ -1,0 +1,4 @@
+3000;20;200;150;Polo rojo Adidas;Polo;50.0
+3001;50;500;400;Camisa azul manga corta;Camisa;60.0
+3002;10;500;300;Vestido rojo primavera;Vestido;90.0
+3003;20;600;300;Jean pitillo negro;Jean;80.0
