@@ -45,8 +45,7 @@ The source code is organized into the following packages:
 4.  **Run:** * Navigate to `src/gui/GUI_MenuPrincipal.java` (or `GUI_Login.java` to start with authentication).
     * Right-click and select `Run As > Java Application`.
 
-## ✒️ Author
-**Gerard Guardales** <br>
+## ✒️ Author <br>
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Gerard%20Guardales-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gerard-g-a134b5284/)
 
 <br>
