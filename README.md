@@ -47,6 +47,7 @@ The source code is organized into the following packages:
 
 ## ✒️ Author
 **Gerard Guardales**
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Gerard%20Guardales-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gerard-g-a134b5284/)
 
 <br>
 
