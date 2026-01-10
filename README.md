@@ -22,7 +22,7 @@ This system enables the comprehensive management of a clothing store, facilitati
 * **GUI:** Java Swing (JFrame, JMenu, JPanel)
 * **Data Persistence:** Flat text files (`.txt`) handled via Java I/O streams.
 * **Logic:** Custom "Array" classes (`Arreglo...`) to manage object collections and business logic.
-* **IDE:** Eclipse Mars (Compatible with newer versions).
+* **IDE:** Eclipse Mars JEE (Compatible with newer versions).
 
 ## 📂 Project Structure
 The source code is organized into the following packages:
