@@ -5,7 +5,6 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
-import javax.swing.plaf.metal.MetalPopupMenuSeparatorUI;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JComboBox;
@@ -28,13 +27,13 @@ public class GUI_Reportes2 extends JDialog implements ActionListener {
 	/**
 	 * 
 	 */
-	
-	//DECLARACIÓN GLOBAL DEL COMBOBOXMODEL PARA QUE SE RELLENE CON DATOS DE UN ARRAY
+
+	// DECLARACION GLOBAL DEL COMBOBOXMODEL PARA QUE SE RELLENE CON DATOS DE UN
+	// ARRAY
 	DefaultComboBoxModel<Object> comboBoxModelProducto = new DefaultComboBoxModel<>();
 	DefaultComboBoxModel<Object> comboBoxModelVendedor = new DefaultComboBoxModel<>();
 	DefaultComboBoxModel<Object> comboBoxModelVacio = new DefaultComboBoxModel<>();
-	
-	
+
 	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
 	private JLabel lblNewLabel;
@@ -69,67 +68,63 @@ public class GUI_Reportes2 extends JDialog implements ActionListener {
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		contentPanel.setLayout(null);
-		
+
 		lblNewLabel = new JLabel("TIPO: ");
 		lblNewLabel.setBounds(10, 11, 77, 14);
 		contentPanel.add(lblNewLabel);
-		
+
 		lblCdigo = new JLabel("C\u00D3DIGO:");
 		lblCdigo.setBounds(10, 47, 77, 14);
 		contentPanel.add(lblCdigo);
-		
+
 		cboTipo = new JComboBox();
-		cboTipo.setModel(new DefaultComboBoxModel(new String[] {"Reporte general por productos", "Reporte general por vendedores", "Reporte por vendedor", "Reporte por producto", "Reporte de precios"}));
+		cboTipo.setModel(new DefaultComboBoxModel(
+				new String[] { "Reporte general por productos", "Reporte general por vendedores",
+						"Reporte por vendedor", "Reporte por producto", "Reporte de precios" }));
 		cboTipo.addActionListener(this);
 		cboTipo.setBounds(97, 8, 221, 20);
 		contentPanel.add(cboTipo);
-		
+
 		cboCodigo = new JComboBox();
 		cboCodigo.setBounds(97, 44, 107, 20);
 		contentPanel.add(cboCodigo);
-		
-		
+
 		if (ap.tamanio() > 0) {
-		    for (int i = 0; i < ap.tamanio(); i++) {
-		        Object valor = ap.obtener(i).getCodProducto();
-		        comboBoxModelProducto.addElement(valor);
-		    }
-		    	
-			} else {
-				mensaje("No se han encontrado códigos de Producto.");
+			for (int i = 0; i < ap.tamanio(); i++) {
+				Object valor = ap.obtener(i).getCodProducto();
+				comboBoxModelProducto.addElement(valor);
 			}
-		
-		
-		if (av.tamanio() > 0) {
-		    for (int i = 0; i < av.tamanio(); i++) {
-		        Object valor = av.obtener(i).getCodVendedor();
-		        comboBoxModelVendedor.addElement(valor);
-		    }
-		    
+
 		} else {
-		    // Mensaje de error o manejo según sea necesario
+			mensaje("No se han encontrado cï¿½digos de Producto.");
 		}
-		
-		
+
+		if (av.tamanio() > 0) {
+			for (int i = 0; i < av.tamanio(); i++) {
+				Object valor = av.obtener(i).getCodVendedor();
+				comboBoxModelVendedor.addElement(valor);
+			}
+
+		} else {
+			// Mensaje de error o manejo segUn sea necesario
+		}
+
 		btnReportar = new JButton("Reportar");
 		btnReportar.addActionListener(this);
 		btnReportar.setBounds(406, 7, 89, 23);
 		contentPanel.add(btnReportar);
-		
+
 		scrollPane = new JScrollPane();
 		scrollPane.setBounds(10, 83, 503, 417);
 		contentPanel.add(scrollPane);
-		
+
 		txtS = new JTextArea();
 		scrollPane.setViewportView(txtS);
-		
+
 		habilitarYdeshabilitar();
-		
-	}	
-	
-	
-	
-	
+
+	}
+
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == cboTipo) {
 			do_cboTipo_actionPerformed(e);
@@ -138,290 +133,281 @@ public class GUI_Reportes2 extends JDialog implements ActionListener {
 			do_btnReportar_actionPerformed(e);
 		}
 	}
-	
+
 	protected void do_btnReportar_actionPerformed(ActionEvent e) {
-		switch(leerReporte()) {
-		case 0:
-			reporteProductos();
-			cboCodigo.setEnabled(false);
-			break;
-		case 1:
-			reporteVendedores();
-			cboCodigo.setEnabled(false);
-			break;
-		case 2:
-			obtenerReporteVendedor();
-			cboCodigo.setEnabled(true);
-			break;
-		case 3:
-			obtenerReporteProductos();
-			cboCodigo.setEnabled(true);
-			break;
-		default:
-			reportePrecios();
-			cboCodigo.setEnabled(false);
+		switch (leerReporte()) {
+			case 0:
+				reporteProductos();
+				cboCodigo.setEnabled(false);
+				break;
+			case 1:
+				reporteVendedores();
+				cboCodigo.setEnabled(false);
+				break;
+			case 2:
+				obtenerReporteVendedor();
+				cboCodigo.setEnabled(true);
+				break;
+			case 3:
+				obtenerReporteProductos();
+				cboCodigo.setEnabled(true);
+				break;
+			default:
+				reportePrecios();
+				cboCodigo.setEnabled(false);
 		}
 	}
-	
-	
+
 	protected void do_cboTipo_actionPerformed(ActionEvent e) {
-		int indice=leerReporte();
-		
-		if((indice==0)||(indice==1)||(indice==2)||(indice==3)||(indice==4)){
+		int indice = leerReporte();
+
+		if ((indice == 0) || (indice == 1) || (indice == 2) || (indice == 3) || (indice == 4)) {
 			txtS.setText("");
 		}
-		
+
 		habilitarYdeshabilitar();
 		rellenarCboCodigo();
 	}
-	
-	
-	//MÉTODOS PARA TODOS LOS REPORTES------------------------------------------------------------------------------------------
+
+	// METODOS PARA TODOS LOS
+	// REPORTES------------------------------------------------------------------------------------------
 	public void reporteProductos() {
 		txtS.setText("");
-		for(int x=0; x<ap.tamanio();x++) {
-			imprimir("Codigo de producto    : "+ap.obtener(x).getCodProducto());
-			imprimir("Nombre de producto    : "+ap.obtener(x).getDescripcion());
-			imprimir("Categoria de producto : "+ap.obtener(x).getCategoria());
+		for (int x = 0; x < ap.tamanio(); x++) {
+			imprimir("Codigo de producto    : " + ap.obtener(x).getCodProducto());
+			imprimir("Nombre de producto    : " + ap.obtener(x).getDescripcion());
+			imprimir("Categoria de producto : " + ap.obtener(x).getCategoria());
 			imprimir(" ");
 			imprimir("Numero de ventas efectuadas : " + numeroVentasEfectuadas(ap.obtener(x).getCodProducto()));
-			imprimir("Unidades vendidas en total : "+ unidadesVentasAcumuladas(ap.obtener(x).getCodProducto()));
+			imprimir("Unidades vendidas en total : " + unidadesVentasAcumuladas(ap.obtener(x).getCodProducto()));
 			imprimir("Importe total acumulado : " + importeTotal(ap.obtener(x).getCodProducto()));
 			imprimir("--------------------------------------------------------");
 			imprimir("");
 		}
-			
+
 	}
-	
-	public int numeroVentasEfectuadas(int codigo){
+
+	public int numeroVentasEfectuadas(int codigo) {
 		int contador = 0;
 		for (int i = 0; i < adf.tamanio(); i++) {
-			if(codigo == adf.obtener(i).getCodProducto()) {
-				contador ++;
+			if (codigo == adf.obtener(i).getCodProducto()) {
+				contador++;
 			}
-			
+
 		}
 		return contador;
 	}
 
 	public int unidadesVentasAcumuladas(int codigo) {
-		int contador=0;
+		int contador = 0;
 		for (int i = 0; i < adf.tamanio(); i++) {
-			if(codigo == adf.obtener(i).getCodProducto()) {
-				contador +=adf.obtener(i).getUnd();
+			if (codigo == adf.obtener(i).getCodProducto()) {
+				contador += adf.obtener(i).getUnd();
 			}
 		}
 		return contador;
 	}
-	
+
 	public double importeTotal(int codigo) {
 		double contador = 0;
 		for (int i = 0; i < adf.tamanio(); i++) {
-			if(codigo == adf.obtener(i).getCodProducto()) {
+			if (codigo == adf.obtener(i).getCodProducto()) {
 				contador += adf.obtener(i).getPrecio();
 			}
 		}
 		return contador;
 	}
-	
-	
-	//MÉTODOS REPORTE GENERAL VENDEDORES-------------------------------------------------------------------------------------------
+
+	// METODOS REPORTE GENERAL
+	// VENDEDORES-------------------------------------------------------------------------------------------
 	public void reporteVendedores() {
 		txtS.setText("");
-		for(int x=0; x<av.tamanio();x++) {
-			imprimir("Codigo de Vendedor    : "+av.obtener(x).getCodVendedor());
-			imprimir("Nombre de Vendedor    : "+av.obtener(x).getNombres()+" "+av.obtener(x).getApellidos());
-			imprimir("Categoria de vendedor : "+av.obtener(x).getCategoria());
+		for (int x = 0; x < av.tamanio(); x++) {
+			imprimir("Codigo de Vendedor    : " + av.obtener(x).getCodVendedor());
+			imprimir("Nombre de Vendedor    : " + av.obtener(x).getNombres() + " " + av.obtener(x).getApellidos());
+			imprimir("Categoria de vendedor : " + av.obtener(x).getCategoria());
 			imprimir("  ");
 			imprimir("Numero de ventas efectuadas : " + numeroVentasEfectuadasRV(av.obtener(x).getCodVendedor()));
-			imprimir("Unidades vendidas en total : "+ unidadesVentasAcumuladasRV(av.obtener(x).getCodVendedor()));
+			imprimir("Unidades vendidas en total : " + unidadesVentasAcumuladasRV(av.obtener(x).getCodVendedor()));
 			imprimir("Importe total acumulado : " + importeTotalRV(av.obtener(x).getCodVendedor()));
 			imprimir("--------------------------------------------------------");
 			imprimir("");
 		}
 	}
-	
-	public int numeroVentasEfectuadasRV(int codigo){
+
+	public int numeroVentasEfectuadasRV(int codigo) {
 		int contador = 0;
 		for (int i = 0; i < adf.tamanio(); i++) {
-			if(codigo == adf.obtener(i).getCodVendedor()) {
-				contador ++;
+			if (codigo == adf.obtener(i).getCodVendedor()) {
+				contador++;
 			}
-			
+
 		}
 		return contador;
 	}
-	
+
 	public int unidadesVentasAcumuladasRV(int codigo) {
-		int contador=0;
+		int contador = 0;
 		for (int i = 0; i < adf.tamanio(); i++) {
-			if(codigo == adf.obtener(i).getCodVendedor()) {
-				contador +=adf.obtener(i).getUnd();
+			if (codigo == adf.obtener(i).getCodVendedor()) {
+				contador += adf.obtener(i).getUnd();
 			}
 		}
 		return contador;
 	}
-	
+
 	public double importeTotalRV(int codigo) {
 		double contador = 0;
 		for (int i = 0; i < adf.tamanio(); i++) {
-			if(codigo == adf.obtener(i).getCodVendedor()) {
+			if (codigo == adf.obtener(i).getCodVendedor()) {
 				contador += adf.obtener(i).importe();
 			}
 		}
 		return contador;
 	}
-	
 
-	
-	//REPORTE POR VENDEDOR--------------------------------------------------------------------------
-	
-	void obtenerReporteVendedor(){
-		int codVen= Integer.parseInt(leerCboCodigo());
+	// REPORTE POR
+	// VENDEDOR--------------------------------------------------------------------------
+
+	void obtenerReporteVendedor() {
+		int codVen = Integer.parseInt(leerCboCodigo());
 
 		ClaseFactura cdf = adf.buscarPorCodVendedor(codVen);
-		//ClaseFactura cf = af.buscar(cdf.getCodFactura());
+		// ClaseFactura cf = af.buscar(cdf.getCodFactura());
 		txtS.setText("");
 		if (cdf != null) {
-			for(int x=0; x<adf.tamanio();x++) {
-				//if((adf.obtener(x).getCodProducto()==codPro)&&(adf.obtener(x).getCodFactura()==cf.getCodFactura())){
-				if((adf.obtener(x).getCodVendedor()==codVen)){
-					imprimir("Codigo de Factura    : "+adf.obtener(x).getCodFactura());
-					//imprimir("Código Vendedor    : "+cf.getCodVendedor());
-					imprimir("Código Producto    : "+adf.obtener(x).getCodProducto());
-					imprimir("Unidades vendidas : "+adf.obtener(x).getUnd());
-					imprimir("Precio unitario : "+adf.obtener(x).getPrecio());
+			for (int x = 0; x < adf.tamanio(); x++) {
+				// if((adf.obtener(x).getCodProducto()==codPro)&&(adf.obtener(x).getCodFactura()==cf.getCodFactura())){
+				if ((adf.obtener(x).getCodVendedor() == codVen)) {
+					imprimir("Codigo de Factura    : " + adf.obtener(x).getCodFactura());
+					// imprimir("Cï¿½digo Vendedor : "+cf.getCodVendedor());
+					imprimir("Cï¿½digo Producto    : " + adf.obtener(x).getCodProducto());
+					imprimir("Unidades vendidas : " + adf.obtener(x).getUnd());
+					imprimir("Precio unitario : " + adf.obtener(x).getPrecio());
 					imprimir("--------------------------------------------------------");
 					imprimir("");
 				}
 			}
-		}else {
+		} else {
 			mensaje("Este vendedor no ha realizado ninguna venta");
 		}
 	}
-	
-	
-	
-	//REPORTE POR PRODUCTO------------------------------------------------------------------------------
-	void obtenerReporteProductos(){
-		int codPro= Integer.parseInt(leerCboCodigo());
+
+	// REPORTE POR
+	// PRODUCTO------------------------------------------------------------------------------
+	void obtenerReporteProductos() {
+		int codPro = Integer.parseInt(leerCboCodigo());
 
 		ClaseFactura cdf = adf.buscarPorCodProducto(codPro);
-		//ClaseFactura cf = af.buscar(cdf.getCodFactura());
+		// ClaseFactura cf = af.buscar(cdf.getCodFactura());
 		txtS.setText("");
 		if (cdf != null) {
-			for(int x=0; x<adf.tamanio();x++) {
-				//if((adf.obtener(x).getCodProducto()==codPro)&&(adf.obtener(x).getCodFactura()==cf.getCodFactura())){
-				if((adf.obtener(x).getCodProducto()==codPro)){
-					imprimir("Codigo de Factura    : "+adf.obtener(x).getCodFactura());
-					//imprimir("Código Vendedor    : "+cf.getCodVendedor());
-					imprimir("Código Vendedor    : "+adf.obtener(x).getCodVendedor());
-					imprimir("Unidades vendidas : "+adf.obtener(x).getUnd());
-					imprimir("Precio unitario : "+adf.obtener(x).getPrecio());
+			for (int x = 0; x < adf.tamanio(); x++) {
+				// if((adf.obtener(x).getCodProducto()==codPro)&&(adf.obtener(x).getCodFactura()==cf.getCodFactura())){
+				if ((adf.obtener(x).getCodProducto() == codPro)) {
+					imprimir("Codigo de Factura    : " + adf.obtener(x).getCodFactura());
+					// imprimir("Cï¿½digo Vendedor : "+cf.getCodVendedor());
+					imprimir("Cï¿½digo Vendedor    : " + adf.obtener(x).getCodVendedor());
+					imprimir("Unidades vendidas : " + adf.obtener(x).getUnd());
+					imprimir("Precio unitario : " + adf.obtener(x).getPrecio());
 					imprimir("--------------------------------------------------------");
 					imprimir("");
 				}
 			}
-		}else {
+		} else {
 			mensaje("Este producto no tiene ventas realizadas");
 		}
 	}
-	
-	/*
-	public void reportePorVendedor() {
-		txtS.setText("");
-		for(int x=0; x<av.tamanio()-1;x++)
-			if( av.obtener(x).getCodVendedor()  == af.obtener(x).getCodVendedor()) {
-				imprimir("Codigo de Factura : "+af.obtener(x).getCodFactura());
-				imprimir("Codigo de producto : "+af.obtener(x).getCodProducto());
-				imprimir("Codigo de Vendedor : "+af.obtener(x).getCodVendedor());
-				imprimir("Unidades Vendidas : "+af.obtener(x).getUnd());
-				imprimir("Precio Unitario : "+af.obtener(x).importe());
-			}
-	}*/
-	
-	//FALTA REPORTE POR PRODUCTO------------
+
+	// FALTA REPORTE POR PRODUCTO------------
 
 	private void reportePrecios() {
 		txtS.setText("");
-		imprimir("EL PRECIO PROMEDIO ES   : "+promedio());
-		imprimir("EL PRECIO MAYOR ES      : "+precioMayor());
-		imprimir("EL PRECIO MENOR ES      : "+precioMenor());
-		
+		imprimir("EL PRECIO PROMEDIO ES   : " + promedio());
+		imprimir("EL PRECIO MAYOR ES      : " + precioMayor());
+		imprimir("EL PRECIO MENOR ES      : " + precioMenor());
+
 	}
-	
+
 	public double promedio() {
-		double prom=0.0;
-		for(int x=0;x<ap.tamanio();x++)
-			prom+=ap.obtener(x).getPrecio();
-		return prom/ap.tamanio();
+		double prom = 0.0;
+		for (int x = 0; x < ap.tamanio(); x++)
+			prom += ap.obtener(x).getPrecio();
+		return prom / ap.tamanio();
 	}
-	
+
 	public double precioMayor() {
-		double mayor=0.0;
-		for(int x=0;x<ap.tamanio();x++)
-			if(ap.obtener(x).getPrecio()>mayor)
-				mayor=ap.obtener(x).getPrecio();
+		double mayor = 0.0;
+		for (int x = 0; x < ap.tamanio(); x++)
+			if (ap.obtener(x).getPrecio() > mayor)
+				mayor = ap.obtener(x).getPrecio();
 		return mayor;
 	}
-	
+
 	public double precioMenor() {
-		double menor=precioMayor();
-		for(int x=0;x<ap.tamanio();x++)
-			if(ap.obtener(x).getPrecio()<menor)
-				menor=ap.obtener(x).getPrecio();
+		double menor = precioMayor();
+		for (int x = 0; x < ap.tamanio(); x++)
+			if (ap.obtener(x).getPrecio() < menor)
+				menor = ap.obtener(x).getPrecio();
 		return menor;
 	}
-	
-	//OTROS MÉTODOS---------------------------------------------------------------------------------------------
-	void rellenarCboCodigo(){
-		int indice=leerReporte();
-		
-		if((indice==0)||(indice==1)){
+
+	// OTROS
+	// METODOS---------------------------------------------------------------------------------------------
+	void rellenarCboCodigo() {
+		int indice = leerReporte();
+
+		if ((indice == 0) || (indice == 1)) {
 			cboCodigo.setModel(comboBoxModelVacio);
-			
-			
-		}else if(indice==2){
+
+		} else if (indice == 2) {
 			cboCodigo.setModel(comboBoxModelVendedor);
 
-
-			
-		}else if(indice==3){
+		} else if (indice == 3) {
 			cboCodigo.setModel(comboBoxModelProducto);
-			
-			
-		}else{
+
+		} else {
 			cboCodigo.setModel(comboBoxModelVacio);
-			
+
 		}
-		
+
 	}
-	
-	void mensaje(String text){
+
+	void mensaje(String text) {
 		JOptionPane.showMessageDialog(null, text, "AVISO", JOptionPane.INFORMATION_MESSAGE);
 	}
-	
+
 	void imprimir(String s) {
-		txtS.append(s+"\n");
+		txtS.append(s + "\n");
 	}
-	
-	void habilitarYdeshabilitar(){
-		switch(leerReporte()) {
-		case 0:cboCodigo.setEnabled(false);;break;
-		case 1:cboCodigo.setEnabled(false);;break;
-		case 2:cboCodigo.setEnabled(true);break;
-		case 3:cboCodigo.setEnabled(true);break;
-		default:cboCodigo.setEnabled(false);
+
+	void habilitarYdeshabilitar() {
+		switch (leerReporte()) {
+			case 0:
+				cboCodigo.setEnabled(false);
+				;
+				break;
+			case 1:
+				cboCodigo.setEnabled(false);
+				;
+				break;
+			case 2:
+				cboCodigo.setEnabled(true);
+				break;
+			case 3:
+				cboCodigo.setEnabled(true);
+				break;
+			default:
+				cboCodigo.setEnabled(false);
 		}
 	}
-	
+
 	int leerReporte() {
 		return cboTipo.getSelectedIndex();
 	}
 
-	
-	String leerCboCodigo(){
+	String leerCboCodigo() {
 		return cboCodigo.getSelectedItem().toString().trim();
 	}
-	
+
 }
